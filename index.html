@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HS Math Illustrated · 圖解數學</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Huninn&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600;1,700;1,800&family=Huninn&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1f2937;--mute:#6b7280;--line:#e5e7eb;--bg:#f6f5f1;--x:#2563eb;--k:#ea580c;--ok:#15803d;--bad:#b91c1c;--rise:#7c3aed;--run:#059669;--acc:#2563eb}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+body{margin:0;font:17px/1.6 var(--rf);color:var(--ink);background:var(--bg)}
 a{color:var(--acc)}
 header.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
 .brand{font-weight:800;font-size:18px;text-decoration:none;color:var(--ink)}
@@ -22,7 +22,7 @@ h3{font-size:19px;margin:4px 0 8px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
 .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
 .mute{color:var(--mute)}
-.math{font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif;font-size:1.2em}
+.math{font-family:var(--rf);font-size:1.2em}
 .big{font-size:1.5em}
 i.v{color:var(--x);font-style:italic;font-weight:600}
 .k{color:var(--k);font-weight:700}
@@ -112,7 +112,7 @@ input[type=range]{width:200px;accent-color:var(--acc)}
 .readout{margin-top:8px;padding:10px 12px;background:#f9fafb;border-radius:10px}
 .anat{display:flex;justify-content:center;align-items:flex-start;gap:10px;flex-wrap:wrap;margin:8px 0}
 .term{text-align:center}
-.tbox{font-family:"Cambria Math","Times New Roman",serif;font-size:42px;border:3px solid #d1d5db;border-radius:12px;padding:2px 16px;background:#fff}
+.tbox{font-family:var(--rf);font-size:42px;border:3px solid #d1d5db;border-radius:12px;padding:2px 16px;background:#fff}
 .tl{font-size:14px;color:#374151;margin-top:4px;max-width:150px}
 .op{font-size:42px;padding-top:6px}
 .legend{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:center;font-size:15px}
@@ -132,10 +132,10 @@ input[type=range]{width:200px;accent-color:var(--acc)}
  .tbox{font-size:32px}.op{font-size:32px}
  input[type=range]{width:150px}
 }
-.sys{display:inline-block;border-left:3px solid #374151;border-radius:12px 0 0 12px;padding:2px 14px;margin:6px 0;font-family:"Cambria Math","Times New Roman",serif;font-size:1.25em;line-height:1.5;text-align:left}
+.sys{display:inline-block;border-left:3px solid #374151;border-radius:12px 0 0 12px;padding:2px 14px;margin:6px 0;font-family:var(--rf);font-size:1.25em;line-height:1.5;text-align:left}
 .tile{background:#fef08a;border-radius:6px;padding:0 5px;box-shadow:0 0 0 2px #eab308 inset}
 .gone{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#b91c1c;opacity:.55}
-table.eqt{border-collapse:collapse;margin:8px auto;font-family:"Cambria Math","Times New Roman",serif;font-size:1.3em}
+table.eqt{border-collapse:collapse;margin:8px auto;font-family:var(--rf);font-size:1.3em}
 table.eqt td{padding:4px 10px;text-align:right}
 table.eqt tr.sum td{border-top:3px solid #374151;font-weight:700}
 .sel{border:2px solid var(--acc)!important;background:#eff6ff!important}
@@ -149,7 +149,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:20px}
  --shadow-hover:0 16px 36px rgba(15,23,42,.11);
 }
 html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;letter-spacing:.005em;background:radial-gradient(ellipse at 12% 0%,rgba(219,234,254,.48),transparent 34%),var(--bg);color:var(--ink)}
+body{font-family:var(--rf);line-height:1.65;letter-spacing:.005em;background:radial-gradient(ellipse at 12% 0%,rgba(219,234,254,.48),transparent 34%),var(--bg);color:var(--ink)}
 header.top{min-height:64px;padding:10px clamp(16px,3vw,36px);background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(15,23,42,.04)}
 .brand{font-size:19px;letter-spacing:-.035em}.brand span{color:#2563eb}
 .topprog{font-weight:650;font-variant-numeric:tabular-nums}
@@ -248,7 +248,7 @@ h1 .h1en{display:block;font-size:.5em;font-weight:500;opacity:.6;margin-top:4px}
 .slope-control label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:14px}
 .slope-control output{font-variant-numeric:tabular-nums;color:#1d4ed8}
 .slope-control input{width:100%;margin:10px 0 0;accent-color:#2563eb}
-.slope-equation{font:700 clamp(20px,3vw,28px)/1.3 "Cambria Math",Georgia,serif;color:#1d4ed8;text-align:center;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:13px}
+.slope-equation{font:700 clamp(20px,3vw,28px)/1.3 var(--rf);color:#1d4ed8;text-align:center;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:13px}
 .slope-insight{font-size:14px;color:#475569;line-height:1.55}
 .slope-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#64748b;padding:4px 2px}
 .slope-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#0f766e;margin-right:5px}
@@ -274,12 +274,12 @@ h1 .h1en{display:block;font-size:.5em;font-weight:500;opacity:.6;margin-top:4px}
 .alg-tile.oneneg{width:38px;height:38px;background:#ffe4e6;border-color:#fb7185;color:#be123c}
 .tile-controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .tile-controls button{font-size:13px;padding:8px 10px}
-.tile-expression{font:700 clamp(20px,2.5vw,27px)/1.3 "Cambria Math",Georgia,serif;text-align:center;color:#1e40af;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px;margin-top:12px}
+.tile-expression{font:700 clamp(20px,2.5vw,27px)/1.3 var(--rf);text-align:center;color:#1e40af;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px;margin-top:12px}
 .tile-feedback{font-size:13px;line-height:1.55;color:#475569;margin-top:8px;min-height:40px}
 .balance-visual{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:8px;margin:14px 0 10px}
 .balance-visual svg{width:100%;height:auto;display:block}
 .balance-eq{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:12px 0}
-.balance-side{padding:11px 7px;border-radius:11px;text-align:center;background:#eff6ff;border:1px solid #bfdbfe;font:700 clamp(18px,2.3vw,24px)/1.3 "Cambria Math",Georgia,serif;color:#1d4ed8}
+.balance-side{padding:11px 7px;border-radius:11px;text-align:center;background:#eff6ff;border:1px solid #bfdbfe;font:700 clamp(18px,2.3vw,24px)/1.3 var(--rf);color:#1d4ed8}
 .balance-side:last-child{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
 .balance-eq .equals{font-weight:800;color:#64748b}
 .balance-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -347,8 +347,8 @@ h1 .h1en{display:block;font-size:.5em;font-weight:500;opacity:.6;margin-top:4px}
 
 /* ============ ALGEBRA 1 UX CONSISTENCY PASS ============ */
 :root{--alg-blue:#2563eb;--alg-teal:#0f766e;--alg-ink:#17243a;--alg-muted:#64748b;--alg-border:#dbe3ee;--alg-surface:#fff;--alg-soft:#f3f7fc}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--alg-ink)}
-.wrap{max-width:1080px}h1,h2,h3,.brand{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}h1{font-weight:800;letter-spacing:-.04em}h2{font-weight:750;letter-spacing:-.025em}h3{font-weight:700}
+body{font-family:var(--rf);color:var(--alg-ink)}
+.wrap{max-width:1080px}h1,h2,h3,.brand{font-family:var(--rf)}h1{font-weight:800;letter-spacing:-.04em}h2{font-weight:750;letter-spacing:-.025em}h3{font-weight:700}
 .unit-feature{border:1px solid #bfdbfe;border-left:5px solid var(--alg-blue);background:linear-gradient(110deg,#eff6ff,#fff 78%);box-shadow:0 8px 24px rgba(37,99,235,.07);margin:18px 0 22px}
 .unit-eyebrow,.unit-kicker{color:var(--alg-blue)}.unit-feature h2{color:var(--alg-ink)}.unit-feature .btn,.unit-start-btn{background:var(--alg-blue);border-color:var(--alg-blue);box-shadow:0 5px 14px rgba(37,99,235,.17)}
 .course-intro{align-items:center}.course-intro h2{margin-top:0}
@@ -430,8 +430,8 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,s
 }
 /* ============ KHAN-STYLE MINIMAL THEME (final layer) ============ */
 :root{--kb:#1865f2;--kb-d:#1b50b3;--kb-soft:#e8f0fe;--k-ink:#21242c;--k-mute:#5f6368;--k-line:#d6d8da;--k-bg:#f7f8fa;--acc:#1865f2;--alg-blue:#1865f2}
-body{font-family:Lato,"Noto Sans TC",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff;color:var(--k-ink);letter-spacing:0}
-h1,h2,h3,.brand{font-family:Lato,"Noto Sans TC",ui-sans-serif,system-ui,sans-serif;letter-spacing:0}
+body{font-family:var(--rf);background:#fff;color:var(--k-ink);letter-spacing:0}
+h1,h2,h3,.brand{font-family:var(--rf);letter-spacing:0}
 h1{font-weight:900}h2{font-weight:700}
 header.top{background:#fff;border-bottom:1px solid var(--k-line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;min-height:56px}
 .brand{color:var(--k-ink);font-weight:900}.brand span{color:var(--kb)}
@@ -605,18 +605,19 @@ button .ico,.btn .ico{margin-right:0}
 .bi-zh{display:block;color:inherit;opacity:.72;font-size:.92em;margin-top:2px;font-weight:400}h1 .bi-zh,h2 .bi-zh,h3 .bi-zh{font-size:.72em}.bi-in{color:inherit;opacity:.72;font-weight:400;margin-left:.25em}.btn .bi-zh,.btn .bi-in,button .bi-zh,button .bi-in,.pill .bi-in,.pill .bi-zh,.primary .bi-in{display:inline;color:inherit;opacity:.8;margin:0 0 0 .3em}
 .lesson-page .back-link{display:inline-block;text-decoration:none;font-weight:700;font-size:15px}.lesson-page .back-link:hover{text-decoration:underline}
 .lesson-main>h1{margin-top:6px}
+@media(max-width:680px){.math{font-size:1.1em}.mk>div{min-width:0;overflow-wrap:anywhere;font-size:16px;padding-left:6px;padding-right:6px}.mk .math{font-size:1em}table.t th,table.t td{padding-left:6px;padding-right:6px}}
 </style>
 </head>
 <body>
 <header class="top"><a class="brand" href="#/">HS Math <span>Illustrated</span></a><span class="hdr-r"><span class="topprog" id="topprog"></span><span class="langseg" id="langseg" role="group" aria-label="Language"><button data-l="zh" onclick="setLang('zh')">中文</button><button data-l="en" onclick="setLang('en')">EN</button><button data-l="bi" onclick="setLang('bi')">中英</button></span></span></header>
 <main id="app"></main>
 <footer>Picture to Pencil: Picture → Steps → Pencil → Check · Algebra 1 · Geometry · Algebra II · Pre-Calculus · Calculus</footer>
-<script src="js/zh.js?v=20261117c"></script>
-<script src="js/zh-a2.js?v=20261117c"></script>
-<script src="js/zh-st.js?v=20261117c"></script>
-<script src="js/zh-pc.js?v=20261117c"></script>
-<script src="js/zh-ca.js?v=20261117c"></script>
-<script src="js/zh-rt.js?v=20261117c"></script>
+<script src="js/zh.js?v=20261215a"></script>
+<script src="js/zh-a2.js?v=20261215a"></script>
+<script src="js/zh-st.js?v=20261215a"></script>
+<script src="js/zh-pc.js?v=20261215a"></script>
+<script src="js/zh-ca.js?v=20261215a"></script>
+<script src="js/zh-rt.js?v=20261215a"></script>
 <script>
 /* ============ helpers ============ */
 const $=(s,el=document)=>el.querySelector(s);
@@ -816,7 +817,7 @@ function scaleSVG(L,R,a){
 function pan(x,y,c){
  const py=y+100;let s=`<line x1="${x}" y1="${y}" x2="${x-72}" y2="${py}" stroke="#9ca3af" stroke-width="2"/><line x1="${x}" y1="${y}" x2="${x+72}" y2="${py}" stroke="#9ca3af" stroke-width="2"/><path d="M${x-86} ${py} Q${x} ${py+30} ${x+86} ${py}Z" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>`;
  const base=py-1,left=x-80;
- for(let i=0;i<(c.x||0);i++){const bx=left+i*40;s+=`<rect x="${bx}" y="${base-36}" width="36" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/><text x="${bx+18}" y="${base-11}" text-anchor="middle" font-size="22" font-style="italic" font-weight="700" fill="#2563eb" font-family="Georgia,serif">x</text>`;}
+ for(let i=0;i<(c.x||0);i++){const bx=left+i*40;s+=`<rect x="${bx}" y="${base-36}" width="36" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/><text x="${bx+18}" y="${base-11}" text-anchor="middle" font-size="22" font-style="italic" font-weight="700" fill="#2563eb" font-family="Nunito">x</text>`;}
  const x0=left+(c.x||0)*40,w=160-(c.x||0)*40,cols=Math.max(1,Math.floor(w/18));
  for(let i=0;i<(c.k||0);i++){const col=i%cols,row=Math.floor(i/cols);s+=`<rect x="${x0+col*18}" y="${base-16-row*18}" width="16" height="16" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>`;}
  const lbl=[(c.x?T(c.x,'x'):''),(c.k?String(c.k):'')].filter(Boolean).join(' + ');
@@ -894,7 +895,7 @@ function mountTriangle(el){
  const reg={d:'150,12 85.8,110 214.2,110',r:'85.8,110 23,205 150,205 150,110',t:'150,110 150,205 277,205 214.2,110'};
  const pos={d:[150,88],r:[108,172],t:[192,172]};
  const F={d:['d = r · t','Cover <b>d</b>: you see <b>r</b> next to <b>t</b> → multiply.'],r:['r = d ÷ t','Cover <b>r</b>: you see <b>d</b> over <b>t</b> → divide.'],t:['t = d ÷ r','Cover <b>t</b>: you see <b>d</b> over <b>r</b> → divide.']};
- const draw=()=>{let s='';for(const v of ['d','r','t'])s+=`<polygon points="${reg[v]}" fill="${v===solve?'#fef08a':'#fff'}" stroke="#374151" stroke-width="2.5"/><text x="${pos[v][0]}" y="${pos[v][1]}" text-anchor="middle" font-size="40" font-style="italic" font-weight="700" fill="${v===solve?'#a16207':'#2563eb'}" font-family="Georgia,serif">${v===solve?'?':v}</text>`;
+ const draw=()=>{let s='';for(const v of ['d','r','t'])s+=`<polygon points="${reg[v]}" fill="${v===solve?'#fef08a':'#fff'}" stroke="#374151" stroke-width="2.5"/><text x="${pos[v][0]}" y="${pos[v][1]}" text-anchor="middle" font-size="40" font-style="italic" font-weight="700" fill="${v===solve?'#a16207':'#2563eb'}" font-family="Nunito">${v===solve?'?':v}</text>`;
   $('svg',el).innerHTML=s;$$('.tri-btns button',el).forEach(b=>b.classList.toggle('on',b.dataset.v===solve));
   $('.eqline',el).innerHTML=mx(F[solve][0]);
   const ex={t:'Road trip: 270 miles at 60 mph → t = 270 ÷ 60 = <b>4.5 hours</b>',r:'You drove 270 miles in 4.5 hours → r = 270 ÷ 4.5 = <b>60 mph</b>',d:'60 mph for 4.5 hours → d = 60 × 4.5 = <b>270 miles</b>'};
@@ -902,14 +903,14 @@ function mountTriangle(el){
  el.addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(v){solve=v;draw();}});draw();
 }
 function undoMachine(){
- const box=(x,y,t,c)=>`<rect x="${x}" y="${y}" width="74" height="44" rx="10" fill="${c}" stroke="#374151" stroke-width="2"/><text x="${x+37}" y="${y+29}" text-anchor="middle" font-size="20" font-weight="700" font-family="Georgia,serif">${t}</text>`;
+ const box=(x,y,t,c)=>`<rect x="${x}" y="${y}" width="74" height="44" rx="10" fill="${c}" stroke="#374151" stroke-width="2"/><text x="${x+37}" y="${y+29}" text-anchor="middle" font-size="20" font-weight="700" font-family="Nunito">${t}</text>`;
  const arr=(x,y,t,col)=>`<line x1="${x}" y1="${y}" x2="${x+62}" y2="${y}" stroke="${col}" stroke-width="3" marker-end="url(#ah${col.slice(1)})"/><text x="${x+31}" y="${y-8}" text-anchor="middle" font-size="16" font-weight="800" fill="${col}">${t}</text>`;
  let s=`<defs>${['2563eb','15803d'].map(c=>`<marker id="ah${c}" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#${c}"/></marker>`).join('')}</defs>`;
  s+=`<text x="10" y="22" font-size="14" font-weight="700" fill="#2563eb">Building A = ½bh (what happens to h):</text>`;
  s+=box(10,34,'h','#dbeafe')+arr(90,56,'× b','#2563eb')+box(160,34,'bh','#fff')+arr(240,56,'× ½','#2563eb')+box(310,34,'A','#fed7aa');
  s+=`<text x="10" y="122" font-size="14" font-weight="700" fill="#15803d">Solving for h (undo in REVERSE order):</text>`;
  s+=box(10,134,'A','#fed7aa')+arr(90,156,'× 2','#15803d')+box(160,134,'2A','#fff')+arr(240,156,'÷ b','#15803d')+box(310,134,'h','#dbeafe');
- s+=`<text x="400" y="162" font-size="18" font-weight="700" font-family="Georgia,serif" fill="#15803d">h = 2A ÷ b</text>`;
+ s+=`<text x="400" y="162" font-size="18" font-weight="700" font-family="Nunito" fill="#15803d">h = 2A ÷ b</text>`;
  return `<svg viewBox="0 0 520 190" class="fig" style="max-width:520px">${s}</svg><p class="mute" style="text-align:center">Like taking off shoes and socks: you put socks on first, so you take them off last.</p>`;
 }
 // Slope explorer
@@ -1238,7 +1239,7 @@ function mountMachine(el){
   let s=`<defs><marker id="ma" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#374151"/></marker></defs>`;
   s+=`<rect x="10" y="50" width="90" height="60" rx="30" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/><text x="55" y="88" text-anchor="middle" font-size="24" font-weight="800" fill="#2563eb">${fmtNeg(x)}</text><text x="55" y="135" text-anchor="middle" class="tl">input (${v})</text>`;
   s+=`<line x1="104" y1="80" x2="160" y2="80" stroke="#374151" stroke-width="3" marker-end="url(#ma)"/>`;
-  s+=`<rect x="165" y="25" width="190" height="110" rx="14" fill="#f3f4f6" stroke="#374151" stroke-width="3"/><text x="260" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#6b7280">RULE</text><text x="260" y="92" text-anchor="middle" font-size="22" font-family="Georgia,serif" font-weight="700">${r.f.split('= ')[1]}</text>`;
+  s+=`<rect x="165" y="25" width="190" height="110" rx="14" fill="#f3f4f6" stroke="#374151" stroke-width="3"/><text x="260" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#6b7280">RULE</text><text x="260" y="92" text-anchor="middle" font-size="22" font-family="Nunito" font-weight="700">${r.f.split('= ')[1]}</text>`;
   s+=`<line x1="358" y1="80" x2="414" y2="80" stroke="#374151" stroke-width="3" marker-end="url(#ma)"/>`;
   s+=`<rect x="420" y="50" width="100" height="60" rx="30" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/><text x="470" y="88" text-anchor="middle" font-size="24" font-weight="800" fill="#9a3412">${fresh?fmtNeg(y):'?'}</text><text x="470" y="135" text-anchor="middle" class="tl">output ${nm}(${v})</text>`;
   $('#mmg',el).innerHTML=`<svg viewBox="0 0 530 150" class="fig" style="max-width:530px">${s}</svg>`;
@@ -1664,7 +1665,7 @@ function ensureLesson0(id){if(L[id])return Promise.resolve();const src=KA_ALIAS[
 const modKey=id=>id.split('-').slice(0,2).join('-');
 const hasLesson=id=>!!L[id]||!!MODFILES[modKey(id)]||!!KA_ALIAS[id]||Object.keys(KA_ALIAS).some(k=>KA_ALIAS[k]===id);
 const LOADED={};
-const JSV='20261117c';function loadJS(src){return LOADED[src]||(LOADED[src]=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src+'?v='+JSV;sc.onload=res;sc.onerror=()=>{delete LOADED[src];rej();};document.head.appendChild(sc);}));}
+const JSV='20261215a';function loadJS(src){return LOADED[src]||(LOADED[src]=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src+'?v='+JSV;sc.onload=res;sc.onerror=()=>{delete LOADED[src];rej();};document.head.appendChild(sc);}));}
 function loadMod(k){if(!MODFILES[k])return Promise.resolve();const pre=[].concat(PREREQ[k.split('-')[0]]||[]);return pre.reduce((p,src)=>p.then(()=>loadJS(src)),Promise.resolve()).then(()=>loadJS(MODFILES[k]));}
 const avail=ORDER.filter(hasLesson);
 function nextLesson(id){const i=avail.indexOf(id),n=avail[i+1];return n&&META[n].cat===META[id].cat?n:undefined;}

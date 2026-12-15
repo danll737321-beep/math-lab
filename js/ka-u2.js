@@ -14,9 +14,9 @@ function mountNumSol(el){const PR=[{t:'2x + 3 = x + 7',l:[2,3],r:[1,7]},{t:'3x +
   $('#ng',el).innerHTML=`<div style="text-align:center"><b style="color:#2563eb">left side</b> vs. <b style="color:#ea580c">right side</b></div>`+G.svg(s);$('#nr',el).innerHTML=m;$$('[data-k]',el).forEach(b=>b.classList.toggle('sel',+b.dataset.k===k));};
  el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){k=+b.dataset.k;draw();}});draw();}
 function mountLiteral(el){el.innerHTML=`<table class="eqt" style="font-size:1.15em"><tr><th style="padding:4px 14px">With numbers</th><th style="padding:4px 14px">With letters</th><th style="padding:4px 14px;text-align:left">Move</th></tr>
- <tr><td>3${V('x')} + 5 = 20</td><td>${V('a')}${V('x')} + ${V('b')} = ${V('c')}</td><td style="text-align:left;font-family:system-ui;font-size:15px">start</td></tr>
- <tr><td>3${V('x')} = 20 − 5</td><td>${V('a')}${V('x')} = ${V('c')} − ${V('b')}</td><td style="text-align:left;font-family:system-ui;font-size:15px">subtract the constant</td></tr>
- <tr><td>${V('x')} = (20 − 5) ÷ 3</td><td>${V('x')} = (${V('c')} − ${V('b')}) ÷ ${V('a')}</td><td style="text-align:left;font-family:system-ui;font-size:15px">divide by the coefficient</td></tr>
+ <tr><td>3${V('x')} + 5 = 20</td><td>${V('a')}${V('x')} + ${V('b')} = ${V('c')}</td><td style="text-align:left;font-family:var(--rf);font-size:15px">start</td></tr>
+ <tr><td>3${V('x')} = 20 − 5</td><td>${V('a')}${V('x')} = ${V('c')} − ${V('b')}</td><td style="text-align:left;font-family:var(--rf);font-size:15px">subtract the constant</td></tr>
+ <tr><td>${V('x')} = (20 − 5) ÷ 3</td><td>${V('x')} = (${V('c')} − ${V('b')}) ÷ ${V('a')}</td><td style="text-align:left;font-family:var(--rf);font-size:15px">divide by the coefficient</td></tr>
  <tr><td>${V('x')} = 5</td><td>works for every a ≠ 0</td><td></td></tr></table><div class="readout">The <b>same moves</b> work whether the numbers are known or are letters. With letters you get a <b>formula</b> that solves every problem of that type at once.</div>`;}
 function mountIneq(el){let x=0;el.innerHTML=`<div class="eqline math">${mx('−2x + 4 > 10')}</div><div class="ctrl"><label>Test a value of x <input type="range" min="-8" max="4" value="0"></label><b id="iv"></b></div><div id="ig"></div><div class="readout" id="ir"></div>`;
  const draw=()=>{const ok=-2*x+4>10;$('#iv',el).textContent=fmtNeg(x);$('#ig',el).innerHTML=numberLine({lo:-8,hi:4,rays:[{from:-Infinity,to:-3,col:'#2563eb'}],marks:[{v:-3,open:true,col:'#2563eb',label:'−3'},{v:x,col:ok?'#15803d':'#b91c1c',label:'test'}]});
