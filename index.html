@@ -77,6 +77,10 @@ dl.vocab dd{margin:0 0 0 0;color:#374151}
 .ln-step .m{font-size:1.3em;text-align:center}
 .ln-step .why{font-size:15.5px;color:#374151;background:#f9fafb;border-radius:8px;padding:6px 10px}
 .ln-step.hide{display:none}
+.ex-note{margin-top:16px;border-radius:10px;background:var(--bg);padding:0 16px}
+.ex-note summary{cursor:pointer;padding:12px 0;font-weight:700}
+.ex-note-body{padding-bottom:12px;line-height:1.6}
+.ex-note-body .bi-zh{margin-top:14px}.ex-note-body ul{margin:0;padding-left:20px}.ex-note-body li{margin-bottom:10px}.ex-note-body p{margin:0}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
 .prob{font-size:18px}
 .mistake{border-left:6px solid var(--bad)}
@@ -641,12 +645,12 @@ button .ico,.btn .ico{margin-right:0}
 <header class="top"><a class="brand" href="#/">HS Math <span>Illustrated</span></a><span class="hdr-r"><span class="topprog" id="topprog"></span><a class="qlink" id="qlink" href="#/q"></a><span class="langseg" id="langseg" role="group" aria-label="Language"><button data-l="zh" onclick="setLang('zh')">中文</button><button data-l="en" onclick="setLang('en')">EN</button><button data-l="bi" onclick="setLang('bi')">中英</button></span></span></header>
 <main id="app"></main>
 <footer>Picture to Pencil: Picture → Steps → Pencil → Check · Algebra 1 · Geometry · Algebra II · Pre-Calculus · Calculus</footer>
-<script src="js/zh.js?v=20261215a"></script>
-<script src="js/zh-a2.js?v=20261215a"></script>
-<script src="js/zh-st.js?v=20261215a"></script>
-<script src="js/zh-pc.js?v=20261215a"></script>
-<script src="js/zh-ca.js?v=20261215a"></script>
-<script src="js/zh-rt.js?v=20261215a"></script>
+<script src="js/zh.js?v=20261215b"></script>
+<script src="js/zh-a2.js?v=20261215b"></script>
+<script src="js/zh-st.js?v=20261215b"></script>
+<script src="js/zh-pc.js?v=20261215b"></script>
+<script src="js/zh-ca.js?v=20261215b"></script>
+<script src="js/zh-rt.js?v=20261215b"></script>
 <script>
 /* ============ helpers ============ */
 const $=(s,el=document)=>el.querySelector(s);
@@ -1694,7 +1698,7 @@ function ensureLesson0(id){if(L[id])return Promise.resolve();const src=KA_ALIAS[
 const modKey=id=>id.split('-').slice(0,2).join('-');
 const hasLesson=id=>!!L[id]||!!MODFILES[modKey(id)]||!!KA_ALIAS[id]||Object.keys(KA_ALIAS).some(k=>KA_ALIAS[k]===id);
 const LOADED={};
-const JSV='20261215a';function loadJS(src){return LOADED[src]||(LOADED[src]=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src+'?v='+JSV;sc.onload=res;sc.onerror=()=>{delete LOADED[src];rej();};document.head.appendChild(sc);}));}
+const JSV='20261215b';function loadJS(src){return LOADED[src]||(LOADED[src]=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src+'?v='+JSV;sc.onload=res;sc.onerror=()=>{delete LOADED[src];rej();};document.head.appendChild(sc);}));}
 function loadMod(k){if(!MODFILES[k])return Promise.resolve();const pre=[].concat(PREREQ[k.split('-')[0]]||[]);return pre.reduce((p,src)=>p.then(()=>loadJS(src)),Promise.resolve()).then(()=>loadJS(MODFILES[k]));}
 const avail=ORDER.filter(hasLesson);
 function nextLesson(id){const i=avail.indexOf(id),n=avail[i+1];return n&&META[n].cat===META[id].cat?n:undefined;}
@@ -1872,14 +1876,17 @@ function stPicture(el,id,D){
  D.see.forEach((s,i)=>s.mount($('#see'+i)));markStage(id,'pic');
 }
 function lineHTML(l,raw,hide){return `<div class="ln-step ${hide?'hide':''}"><div class="m math">${raw||l[2]?l[0]:mx(l[0])}</div><div class="why">${l[1]}</div></div>`;}
+/* 例題說明（選填）：e.note={title,html,zh:{title,html}}；步驟全部顯示後自動展開 */
+function exNoteHTML(N){if(!N)return '';const z=zhOn()&&N.zh,b=z&&BIL(),one=z&&!b?N.zh:N;
+ return `<details class="ex-note" data-nozh><summary>${b?zhBi(N.title,N.zh.title):one.title}</summary><div class="ex-note-body">${one.html}${b?`<div class="bi-zh">${N.zh.html}</div>`:''}</div></details>`;}
 function stSteps(el,id,D){
  el.innerHTML=D.examples.map((e,i)=>`<div class="card ex" data-i="${i}"><div class="tag">${e.title}</div><div class="prob">${e.prob}</div><div class="lines">${e.lines.map((l,j)=>lineHTML(l,e.raw,j>0)).join('')}</div>
- <div class="row"><button class="primary" data-a="next">${t('Next step ▼')}</button><button data-a="all">${t('Show all')}</button></div></div>`).join('')+
+ <div class="row"><button class="primary" data-a="next">${t('Next step ▼')}</button><button data-a="all">${t('Show all')}</button></div>${exNoteHTML(e.note)}</div>`).join('')+
  `<div class="card mistake"><div class="tag">${IC.alert}${t('Common mistake')}</div><div class="mk"><div class="x"><span class="bad">✗</span> <span class="math">${D.mistake.bad}</span></div><div class="o"><span class="good">✓</span> <span class="math">${D.mistake.good}</span></div></div><p style="margin-bottom:0">${D.mistake.why}</p></div>`;
  const chk=()=>{if(!$$('.ln-step.hide',el).length)markStage(id,'steps');};
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const card=b.closest('.ex');const hidden=$$('.ln-step.hide',card);
   if(b.dataset.a==='next'&&hidden.length)hidden[0].classList.remove('hide');if(b.dataset.a==='all')hidden.forEach(h=>h.classList.remove('hide'));
-  if(!$$('.ln-step.hide',card).length){$('[data-a=next]',card).disabled=true;$('[data-a=all]',card).disabled=true;}chk();});
+  if(!$$('.ln-step.hide',card).length){$('[data-a=next]',card).disabled=true;$('[data-a=all]',card).disabled=true;const nt=$('.ex-note',card);if(nt)nt.open=true;}chk();});
 }
 function stPencil(el,id,D,pr){
  let p,counted,shown;
